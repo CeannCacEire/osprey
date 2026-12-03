@@ -834,6 +834,15 @@ em { font-style: normal; }
 }
 .footer__nav a:hover { color: var(--paper); text-decoration: underline; }
 .footer__note { margin: 0 0 0 auto; font-size: .875rem; }
+.footer__legal { flex: 1 0 100%; display: grid; gap: .5rem; padding-top: 1.25rem; border-top: 1px solid var(--grey-800); font-size: .875rem; }
+.footer__legal p { margin: 0; }
+.footer__legal-nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.footer__legal-nav a, .footer__legal p a { color: var(--grey-300); text-underline-offset: .15em; }
+.footer__legal-nav a { display: inline-block; padding: .5rem 0; text-decoration: none; }
+.footer__legal p a { text-decoration: underline; }
+.footer__legal-nav a:hover { text-decoration: underline; }
+.footer__legal-nav a:hover, .footer__legal p a:hover { color: var(--paper); }
+.footer__legal-disclaimer { color: var(--paper); }
 
 /* ===== 14 Field guide page ============================================= */
 .guide-hero {

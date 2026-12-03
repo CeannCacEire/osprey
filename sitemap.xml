@@ -8,4 +8,20 @@
     <loc>https://osprey.build/home/</loc>
     <lastmod>2026-11-23</lastmod>
   </url>
+  <url>
+    <loc>https://osprey.build/terms/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://osprey.build/privacy/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://osprey.build/rules/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://osprey.build/contact/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
 </urlset>
