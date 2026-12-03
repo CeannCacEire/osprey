@@ -16,5 +16,6 @@ Use the current wiki articles for gameplay mechanics, rules, and joining informa
 - [Landing page](https://osprey.build/): short introduction, map, Discord and server addresses
 - [Full website](https://osprey.build/home/): server introduction, connection information and announcements
 - [Discord](https://discord.gg/osprey): community and announcements
+- [Terms of service](https://osprey.build/terms/), [privacy policy](https://osprey.build/privacy/), [community guidelines](https://osprey.build/rules/) and [contact](https://osprey.build/contact/)
 
 <!-- The deployment appends the current wiki page index automatically. -->
