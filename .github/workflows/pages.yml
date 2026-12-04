@@ -3,15 +3,23 @@
 # - The wiki (wiki-src/, Astro Starlight) is built and placed at /wiki/.
 # Wiki edits saved in Sveltia CMS (osprey.build/wiki/admin/) are commits to
 # main, so they trigger this workflow and go live in a minute or two.
+# - Discord announcements (scripts/build-news.mjs) are written out as plain
+#   HTML for crawlers: /news/, /news/feed.xml, sitemap and llms.txt entries,
+#   and a hidden pre-rendered copy in /home/. Every 15 minutes the schedule
+#   checks the feed and redeploys only when an announcement was added,
+#   edited or deleted. The archive (news-src/archive.json) is committed so
+#   posts stay published after they leave the Worker's latest-5 window.
 name: Deploy site
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -31,20 +39,45 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+
+      - name: Update announcements archive
+        id: news
+        run: node scripts/build-news.mjs update
+
+      - name: Commit announcements archive
+        if: steps.news.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add news-src/archive.json
+          git commit -m "Update announcements archive"
+          git pull --rebase origin main && git push origin HEAD:main || echo "::warning::Archive commit not pushed; the next run will retry."
+
+      - name: Decide whether to deploy
+        id: go
+        run: echo "deploy=${{ github.event_name != 'schedule' || steps.news.outputs.changed == 'true' }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.go.outputs.deploy == 'true'
+        with:
+          node-version: 24
           cache: npm
           cache-dependency-path: wiki-src/package-lock.json
 
       - name: Build wiki
+        if: steps.go.outputs.deploy == 'true'
         working-directory: wiki-src
         run: |
           npm ci --no-audit --no-fund
           npm run build
 
       - name: Assemble site
+        if: steps.go.outputs.deploy == 'true'
         run: |
           mkdir -p _site
           rsync -a ./ _site/ \
-            --exclude '.git' --exclude '.github' --exclude 'wiki-src' --exclude '_site' --exclude 'workers'
+            --exclude '.git' --exclude '.github' --exclude 'wiki-src' --exclude '_site' --exclude 'workers' --exclude 'scripts' --exclude 'news-src'
+          node scripts/build-news.mjs render _site
           cp -r wiki-src/dist _site/wiki
           # Keep the root AI directory current with every CMS edit, without
           # maintaining a second, potentially outdated summary of gameplay rules.
@@ -52,11 +85,16 @@ jobs:
           cat wiki-src/dist/llms.txt >> _site/llms.txt
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.go.outputs.deploy == 'true'
         with:
           path: _site
 
+    outputs:
+      deploy: ${{ steps.go.outputs.deploy }}
+
   deploy:
     needs: build
+    if: needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

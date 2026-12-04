@@ -10,6 +10,7 @@
   <meta name="theme-color" content="#0b0b0c">
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://osprey.build/home/">
+  <link rel="alternate" type="application/atom+xml" title="Osprey announcements" href="/news/feed.xml">
 
   <!-- ===== Open Graph / Twitter ===== -->
   <meta property="og:type" content="website">
@@ -77,7 +78,7 @@
   <link rel="preload" href="../fonts/cadass-script-demo.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../fonts/cinzel-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/geist-pixel-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/main.css?v=nav-patreon">
+  <link rel="stylesheet" href="../css/main.css?v=news-prerender">
   <link rel="stylesheet" href="./hero-preview.css?v=details-labels">
   <link rel="stylesheet" href="./gallery.css?v=pixel-controls">
 </head>
@@ -197,6 +198,9 @@
     <!-- ===================================================================
          04 · DISPATCHES (News noticeboard, paper)
          Rendered by js/news.js from OSPREY_CONFIG.NEWS_ENDPOINT.
+         The deploy (scripts/build-news.mjs) pre-renders the latest posts at the
+         news:prerender marker so crawlers without JavaScript can read them;
+         CSS hides them while the board is loading and news.js replaces them.
          =================================================================== -->
     <section id="news" class="site-section site-section--ink" aria-labelledby="news-title">
       <div class="site-section__inner">
@@ -207,7 +211,7 @@
 
         <div class="board" data-news data-state="loading" aria-busy="true">
           <img class="news-lookout" src="./heyman-spyglass.webp" width="570" height="523" alt="Heyman_810 looking through a spyglass" loading="lazy">
-          <ol class="dispatches is-all" data-news-list aria-label="Discord announcements" tabindex="0"></ol>
+          <ol class="dispatches is-all" data-news-list aria-label="Discord announcements" tabindex="0"><!--news:prerender--></ol>
           <div class="news-status" data-news-status role="status" aria-live="polite">
             <p class="news-status__msg">Loading dispatches…</p>
           </div>

@@ -672,6 +672,8 @@ em { font-style: normal; }
   align-items: start;
 }
 .dispatches:empty { display: none; }
+/* Crawler copy pre-rendered at deploy: never shown until js/news.js replaces it. */
+.board[data-state="loading"] .dispatches > .dispatch, #news .board[data-state="loading"] .dispatches > .dispatch { display: none; }
 .dispatch:first-child { grid-column: 1 / -1; }
 .dispatch__card {
   position: relative;
