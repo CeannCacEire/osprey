@@ -39,16 +39,31 @@ Once Falcon sees you living with at least 2 others, you get the advancement `A P
 3. Place it on your settlement's land with 2 other members of your settlement within 16 blocks, online, and not in a Hearth. They're your witnesses.
 
 The whole server hears that your Hearth has been founded. You become its Captain, your witnesses become Crew, and everyone else in your settlement shows up as a suggested member.
-Solo players can't found a Hearth. See The Standard for the full details.
+Solo players can't found a Hearth, and invites only work for a Hearth that already exists. See The Standard for the full details.
 
-## Members, suggestions and expelling
-**Falcon suggests**, your leaders decide. Anyone the server groups with your Hearth's settlement who isn't a member yet, isn't in another Hearth and hasn't been expelled from yours shows up as a suggestion. Nobody can apply to join and nobody can be added by name so a player has to actually live with you first.
+Your Hearth's name is permanent, but the Captain can change its banner later. See The Standard.
+
+## Members, suggestions, invites and expelling
+There are two ways into a Hearth: Falcon suggests someone, or a leader invites them.
+
+**Suggestions are free.** Anyone the server groups with your Hearth's settlement who isn't a member yet, isn't in another Hearth and hasn't been expelled from yours shows up as a suggestion. They have to actually live with you first.
+
+**Invites cost Vigil.** Your Captain or a Mate can invite any online player who isn't in a Hearth and hasn't been expelled from yours, even if they've never set foot on your land.
+
+1. Open the **Roster** in your Crystal and click **Invite a player**. You'll see a page of everyone online who can be invited.
+2. Click their head. It costs you **16 Vigil**, taken from your bar when you send it.
+3. They get a chat message, and the Hearth icon in their Crystal shows your invite. They click it and choose **Join** or **No**.
+
+The invite lasts **5 minutes**. If they say no, don't answer in time, or get a newer invite from another Hearth, you get your 16 Vigil back, but only if you're online at that moment. If you log out with an invite open, you're refunded as you leave. A player only ever holds one invite at a time, and you can't send the same person a second one while yours is still open.
+
+Inviting someone doesn't make Falcon think you live together, and it doesn't change anyone's trust.
 
 Your **Captain** and **Mates** manage members from the **Roster** in the Crystal:
 
 | Action | Who | What happens |
 | :--- | :--- | :--- |
 | **Accept** | Captain or Mate | The suggested player becomes Crew and is told. |
+| **Invite** | Captain or Mate | Any online player not in a Hearth gets an invite. If they accept, they join as Crew. Costs 16 Vigil, refunded if they don't join. |
 | **Expel** | Captain (anyone but themselves) or Mate (Crew only) | They're removed, told, and never suggested to your Hearth again. |
 | **Lift an expulsion** | Captain or Mate | Click them in the Roster's Expelled list, and they can be suggested again. |
 **Membership sticks.** Once you're accepted moving away doesn't remove you. You stay a member until you leave or are expelled.
@@ -56,8 +71,8 @@ Your **Captain** and **Mates** manage members from the **Roster** in the Crystal
 ## Ranks and tiers (subject to change)
 | Rank | Who | Can |
 | :--- | :--- | :--- |
-| **Captain** | One per Hearth: the founder, or whoever the Captaincy was handed to | Everything a Mate can, plus make and unmake Mates, expel Mates, and hand over the Captaincy |
-| **Mate** | Promoted by the Captain with a Mate Shield | Accept and expel Crew, see suggestions, place and run Wardens, break the placed Standard |
+| **Captain** | One per Hearth: the founder, or whoever the Captaincy was handed to | Everything a Mate can, plus make and unmake Mates, expel Mates, hand over the Captaincy, and change the Hearth's banner |
+| **Mate** | Promoted by the Captain with a Mate Shield | Accept, invite and expel Crew, see suggestions, place and run Wardens, break the placed Standard |
 | **Crew** | Every other member | Everything membership gives (see below) |
 
 The only way to make a Mate is the Mate Shield. See its own page.
